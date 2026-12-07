@@ -165,6 +165,7 @@ import type {
   ViewDefaults,
   ViewKind,
 } from '../types';
+import { PLUGIN_ID } from '../constants';
 
 /** Quiet period: the settle pass pins for at least this many frames after the last resize event. */
 const RESIZE_SETTLE_MAX_FRAMES = 120;
@@ -340,7 +341,7 @@ export abstract class CardViewShared
 
   /** Resolves from registry each time — survives hot-reload / plugin re-enable. Undefined while the plugin is disabled: Bases never tears down a view whose type was deregistered, so the view outlives it. */
   protected get plugin(): DynamicViews | undefined {
-    return this.app.plugins.plugins['dynamic-views'] as
+    return this.app.plugins.plugins[PLUGIN_ID] as
       DynamicViews | undefined;
   }
 

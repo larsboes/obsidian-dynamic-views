@@ -10,6 +10,7 @@ import { DynamicViewsGridView } from '../../src/bases/grid-view';
 import { DynamicViewsMasonryView } from '../../src/bases/masonry-view';
 import { PLUGIN_SETTINGS } from '../../src/constants';
 import { installFakeRaf } from '../helpers/frame-queue';
+import { PLUGIN_ID } from '../../src/constants';
 
 /** The app surface the constructors and onload() read, with every subscription a spy. */
 function makeApp() {
@@ -21,7 +22,7 @@ function makeApp() {
     vault: { on: vi.fn(() => ({})) },
     plugins: {
       plugins: {
-        'dynamic-views': {
+        [PLUGIN_ID]: {
           persistenceManager: {
             getPluginSettings: () => ({ ...PLUGIN_SETTINGS }),
           },

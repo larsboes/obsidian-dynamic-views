@@ -1,9 +1,10 @@
 {
-  "id": "dynamic-views",
-  "name": "Dynamic Views",
+  "id": "dynamic-views-lb",
+  "name": "Dynamic Views (LB fork)",
   "minAppVersion": "1.14.0",
   "description": "Elegant grid and masonry card layouts for Bases.",
-  "author": "churnish",
+  "author": "churnish, fork by Lars Boes",
   "isDesktopOnly": false,
-  "version": "0.16.0"
+  "version": "0.16.0-lb.1",
+  "authorUrl": "https://github.com/larsboes/obsidian-dynamic-views"
 }

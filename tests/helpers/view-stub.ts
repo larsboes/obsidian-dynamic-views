@@ -10,6 +10,7 @@ import type {
   SettingsTemplate,
   ViewKind,
 } from '../../src/types';
+import { PLUGIN_ID } from '../../src/constants';
 
 /** What a full render throws once `haltAtSort` is set. Its own catch rethrows it, and processDataUpdate logs it as `Dynamic Views: render failed`. */
 export const RENDER_HALT = new Error(
@@ -99,7 +100,7 @@ export function createViewStub(
     app: {
       plugins: {
         plugins: {
-          'dynamic-views': { persistenceManager: { getSettingsTemplate } },
+          [PLUGIN_ID]: { persistenceManager: { getSettingsTemplate } },
         },
       },
     },

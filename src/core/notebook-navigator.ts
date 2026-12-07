@@ -1,5 +1,6 @@
 import { App, MenuItem, TFile, TFolder } from 'obsidian';
 import type { ResolvedSettings } from '../types';
+import { PLUGIN_ID } from '../constants';
 
 /**
  * Notebook Navigator API interface (v2.0.0)
@@ -36,7 +37,7 @@ export function getNotebookNavigatorAPI(app: App): NotebookNavigatorAPI | null {
 function getCurrentSetting(
   app: App
 ): ResolvedSettings['revealInNotebookNavigator'] | null {
-  const plugin = app.plugins?.plugins?.['dynamic-views'] as
+  const plugin = app.plugins?.plugins?.[PLUGIN_ID] as
     | { persistenceManager?: { getPluginSettings(): ResolvedSettings } }
     | undefined;
   return (

@@ -1,3 +1,4 @@
+import manifest from '../manifest.json';
 import type {
   PluginSettings,
   ViewDefaults,
@@ -5,6 +6,9 @@ import type {
   SettingsTemplate,
   DisplaySettings,
 } from './types';
+
+/** Plugin id from manifest.json. The fork's id differs from upstream, so look the plugin up through this. */
+export const PLUGIN_ID: string = manifest.id;
 
 /** Valid image file extensions supported by the plugin: Obsidian's own image formats plus `.ico`, which Obsidian does not embed but which decodes in Chromium and WebKit. */
 export const VALID_IMAGE_EXTENSIONS: string[] = [

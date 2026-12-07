@@ -62,6 +62,7 @@ import {
   lastRenderedKind,
   recordConfigKind,
 } from '../../src/core/view-context';
+import { PLUGIN_ID } from '../../src/constants';
 
 // syncEmbedScrollFade's contract is when it builds and releases a controller, not
 // what the controller does — the real one needs a laid-out scroller jsdom cannot give.
@@ -457,7 +458,7 @@ function fullScreenStub(isEmbedded: boolean): { fullScreen: unknown } {
     app: {
       plugins: {
         plugins: {
-          'dynamic-views': {
+          [PLUGIN_ID]: {
             persistenceManager: {
               getPluginSettings: () => ({ fullScreen: true }),
             },
@@ -967,7 +968,7 @@ describe('repairConfig', () => {
       app: {
         plugins: {
           plugins: {
-            'dynamic-views': {
+            [PLUGIN_ID]: {
               persistenceManager: { getSettingsTemplate: vi.fn() },
             },
           },
@@ -1036,8 +1037,8 @@ describe('repairConfig', () => {
         app: { plugins: { plugins: Record<string, unknown> } };
       }
     ).app.plugins;
-    const plugin = plugins['dynamic-views'];
-    delete plugins['dynamic-views'];
+    const plugin = plugins[PLUGIN_ID];
+    delete plugins[PLUGIN_ID];
     planViewConfigRepair.mockReturnValue(new Map([['newView', false]]));
 
     repairConfig.call(view);
@@ -1046,7 +1047,7 @@ describe('repairConfig', () => {
     expect(view.config.set).not.toHaveBeenCalled();
     expect(lastRenderedKind(view.config)).toBeUndefined();
 
-    plugins['dynamic-views'] = plugin;
+    plugins[PLUGIN_ID] = plugin;
     repairConfig.call(view);
 
     expect(view.config.set).toHaveBeenCalledWith('newView', false);
@@ -1146,7 +1147,7 @@ describe('readCurrentSettings — new-view fallback', () => {
       app: {
         plugins: {
           plugins: {
-            'dynamic-views': {
+            [PLUGIN_ID]: {
               persistenceManager: {
                 getPluginSettings: () => PLUGIN_SETTINGS,
                 getSettingsTemplate: vi.fn(() => options.template),
@@ -3550,7 +3551,7 @@ describe('bindPluginSettingsListener', () => {
         },
         plugins: {
           plugins: {
-            'dynamic-views': {
+            [PLUGIN_ID]: {
               persistenceManager: {
                 getPluginSettings: () => ({
                   fullScreen: true,
@@ -3752,7 +3753,7 @@ describe('bindSettingsTemplateListener', () => {
         },
         plugins: {
           plugins: {
-            'dynamic-views': { persistenceManager: { getSettingsTemplate } },
+            [PLUGIN_ID]: { persistenceManager: { getSettingsTemplate } },
           },
         },
       },
@@ -4688,7 +4689,7 @@ describe('handleTemplateToggle — hidden pane', () => {
       app: {
         plugins: {
           plugins: {
-            'dynamic-views': { persistenceManager: { setSettingsTemplate } },
+            [PLUGIN_ID]: { persistenceManager: { setSettingsTemplate } },
           },
         },
       },

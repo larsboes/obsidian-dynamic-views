@@ -54,6 +54,9 @@ export default defineConfig([
         { args: 'none', varsIgnorePattern: '^_' },
       ],
       'no-undef': 'off',
+      // ESLint 10 adds this rule to recommended. It flags 4 safe initializers in
+      // upstream code. The fork does not change upstream code to satisfy it.
+      'no-useless-assignment': 'off',
       // The 'dv' shorthand is banned everywhere in the codebase, but only these
       // two spellings leak into the DOM and become a compatibility surface users
       // write CSS and scripts against, so they are the ones worth a rule.

@@ -9,6 +9,7 @@
     "strict": false,
     "noImplicitAny": false,
     "moduleResolution": "bundler",
+    "resolveJsonModule": true,
     "importHelpers": true,
     "isolatedModules": true,
     "strictNullChecks": true,
