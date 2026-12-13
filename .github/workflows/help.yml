@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Named dynamic-views/, as the repo folder is locally: quartz.config.yaml's local plugin paths (../dynamic-views/help/plugins/...) resolve from the Quartz checkout.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: dynamic-views
           # Quartz reads each page's dates from git history.
@@ -38,13 +38,13 @@ jobs:
           # Full history without old file contents: the dates need commits only. If page dates break, drop this line.
           filter: blob:none
 
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: jackyzha0/quartz
           ref: ${{ env.QUARTZ_VERSION }}
           path: quartz
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           cache: npm
@@ -61,7 +61,7 @@ jobs:
       - run: node quartz/bootstrap-cli.mjs build -d ../dynamic-views/help/content -C ../dynamic-views/help/quartz.config.yaml
         working-directory: quartz
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: quartz/public
 
@@ -77,4 +77,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

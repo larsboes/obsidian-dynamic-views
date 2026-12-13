@@ -19,12 +19,12 @@ jobs:
         shell: bash
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           # Lockfiles are gitignored, and setup-node v5+ turns npm caching on by itself once package.json names npm in `packageManager` or `devEngines.packageManager`, then fails the step on the missing lockfile.
@@ -142,13 +142,13 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@v4
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: ${{ steps.subjects.outputs.PATHS }}
 
       # styles.css may be absent: `fail_on_unmatched_files` defaults to false, so an unmatched entry is skipped with a warning rather than failing the release.
       - name: Create release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           files: |
             main.js
